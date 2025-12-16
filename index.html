@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I'm Sorry ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
+  background-size:400% 400%;
+  animation:bgMove 12s ease infinite;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  animation: floatUp 8s linear infinite;
+  opacity:0.7;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(1);opacity:0}
+  20%{opacity:0.7}
+  100%{transform:translateY(-110vh) scale(1.5);opacity:0}
+}
+
+.card{
+  width:90%;
+  max-width:420px;
+  padding:30px;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-radius:25px;
+  box-shadow:0 30px 60px rgba(0,0,0,0.25);
+  text-align:center;
+  animation: zoomIn 1s ease;
+}
+
+@keyframes zoomIn{
+  from{transform:scale(0.85);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+h1{
+  color:#fff;
+  margin-bottom:15px;
+  text-shadow:0 0 15px rgba(255,255,255,0.6);
+}
+
+p{
+  color:#fff;
+  font-size:15.5px;
+  line-height:1.7;
+  margin-bottom:20px;
+  animation: fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ff4d6d,#ff758f);
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+  transition:0.3s;
+}
+
+button:hover{
+  transform:translateY(-2px) scale(1.05);
+}
+
+.page{display:none;}
+.page.active{display:block;}
+
+.big-heart{
+  font-size:40px;
+  animation:pulse 1.4s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.3)}
+  100%{transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<script>
+for(let i=0;i<20;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"%";
+  h.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+<div class="card">
+
+  <div class="page active">
+    <h1>Hey… ❤️</h1>
+    <p>
+      Aaj ke prank ne mujhe ek cheez sikha di —  
+      **mazaak tab tak mazaak hota hai  
+      jab tak usme aansu na aa jaye.**
+    </p>
+    <button onclick="next()">Next</button>
+  </div>
+
+  <div class="page">
+    <p>
+      Cheat ka naam lena bhi galat tha.  
+      Kyunki mere liye tu sirf girlfriend nahi,  
+      **meri emotional safe place hai.**
+    </p>
+    <button onclick="next()">Next</button>
+  </div>
+
+  <div class="page">
+    <p>
+      Agar ek second ke liye bhi tujhe laga  
+      ki main tujhe lose kar sakta hoon…  
+      **to believe me, wahi second mujhe tod gaya.**
+    </p>
+    <button onclick="next()">Next</button>
+  </div>
+
+  <div class="page">
+    <p>
+      Main perfect nahi hoon,  
+      par **repeat galti nahi karunga.**  
+      Tu meri choice nahi,  
+      tu meri aadat ban chuki hai.
+    </p>
+    <button onclick="next()">Next</button>
+  </div>
+
+  <div class="page">
+    <div class="big-heart">❤️</div>
+    <p>
+      Jab mann ho tab baat kar lena…  
+      Bas itna yaad rakhna  
+      **tera banda yahin hai.**
+    </p>
+    <p><b>I’m really, really sorry.</b></p>
+  </div>
+
+</div>
+
+<script>
+let i=0;
+const pages=document.querySelectorAll('.page');
+function next(){
+  pages[i].classList.remove('active');
+  i++;
+  if(i<pages.length){
+    pages[i].classList.add('active');
+  }
+}
+</script>
+
+</body>
+</html>
